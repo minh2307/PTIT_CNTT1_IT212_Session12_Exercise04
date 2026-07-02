@@ -1,0 +1,50 @@
+================================================================================
+BÀI TẬP 04: SINH TEST CASE VÀ DỮ LIỆU KIỂM THỬ TỰ ĐỘNG (MOCK DATA)
+DANH SÁCH PROMPT ĐÃ SỬ DỤNG TRÊN ANTIGRAVITY (AI ASSISTANT)
+================================================================================
+
+Dưới đây là chuỗi prompt được sử dụng để hướng dẫn AI sinh tài liệu kiểm thử, bộ dữ liệu CSV giả lập tiếng Việt và mã nguồn JUnit 5 test.
+
+---
+
+### PROMPT 1: THIẾT KẾ MA TRẬN TEST CASES CHO API ĐĂNG KÝ (TEST CASES MATRIX GENERATION)
+"Chào bạn, tôi muốn bạn đóng vai là một Senior QA/QC Engineer. Dựa trên mã nguồn và tài liệu đặc tả SRS của API đăng ký eKYC từ Bài 03, hãy thiết kế một ma trận Test Cases chi tiết dưới dạng bảng Markdown.
+
+Yêu cầu các kịch bản kiểm thử phải bao quát được các kỹ thuật phân vùng tương đương (Equivalence Partitioning) và phân tích giá trị biên (Boundary Value Analysis) đối với 4 trường: fullName, phone, email, citizenId.
+
+Ma trận Test Cases cần bao gồm các nhóm sau:
+1. Positive Test Cases (Các trường hợp hợp lệ hoàn toàn - Happy Path).
+2. Negative Test Cases (Các trường hợp không hợp lệ như bỏ trống trường bắt buộc, sai định dạng Email, SĐT có chữ cái, SĐT sai đầu số mạng VN, citizenId chứa ký tự đặc biệt, trùng lặp thông tin với cơ sở dữ liệu...).
+3. Boundary Test Cases (Các trường hợp giá trị biên như chuỗi quá ngắn, quá dài đối với họ tên, số điện thoại, số CCCD).
+
+Cấu trúc bảng Test Case gồm các cột: TC-ID, Tên Kịch Bản, Module, Trường Kiểm Tra, Dữ Liệu Đầu Vào (Input), Kết Quả Mong Đợi (Expected Response & HTTP Code), Ghi chú."
+
+---
+
+### PROMPT 2: SINH 50 DÒNG DỮ LIỆU GIẢ LẬP CSV CHUẨN VIỆT NAM (MOCK DATA GENERATION)
+"Bây giờ, hãy đóng vai một Data Engineer. Tôi cần bạn tạo một tệp CSV chứa 50 dòng dữ liệu khách hàng giả lập (Mock Data) để dùng làm dữ liệu đầu vào cho việc chạy thử nghiệm hiệu năng và kiểm thử API tự động.
+
+Yêu cầu tệp CSV:
+- Định dạng tệp: Có hàng tiêu đề: `fullName,phone,email,citizenId`.
+- Dữ liệu phải khớp hoàn toàn với các quy tắc nghiệp vụ của Việt Nam:
+  + Họ và tên phải là tên người Việt Nam thực tế (có đầy đủ dấu tiếng Việt, viết hoa chữ cái đầu, phân bố ngẫu nhiên giới tính nam/nữ).
+  + Số điện thoại phải đúng định dạng số di động Việt Nam (10 chữ số, bắt đầu bằng 03, 05, 07, 08, hoặc 09).
+  + Số CCCD phải đúng định dạng 12 chữ số (không chứa chữ hay ký tự đặc biệt).
+  + Địa chỉ email phải có cấu trúc hợp lệ và được tạo tự động tương ứng theo tên không dấu của khách hàng để tạo tính chân thực (ví dụ: Nguyen Van A -> `anv@example.com` hoặc `nguyenvana@example.com`).
+- Dữ liệu không được trùng lặp SĐT hoặc citizenId giữa các dòng. Hãy sinh đầy đủ 50 dòng."
+
+---
+
+### PROMPT 3: VIẾT CLASS UNIT TEST VỚI JUNIT 5 & MOCKITO (JUNIT UNIT TESTING GENERATION)
+"Cuối cùng, hãy đóng vai là một Backend Developer chịu trách nhiệm viết Unit Test. Dựa trên Service Layer (`EkycRegistrationServiceImpl`) và Repository Layer ở Bài 03, hãy viết một class kiểm thử Java sử dụng JUnit 5 (Jupyter) và Mockito để mock cơ sở dữ liệu (`EkycAccountRepository`).
+
+Class test này cần đặt tên là `EkycRegistrationServiceTest`.
+
+Các kịch bản unit test cần cài đặt trong code bao gồm:
+1. `registerAccount_Success`: Đăng ký thành công khi dữ liệu đầu vào hợp lệ, verify rằng repository lưu thông tin và trả về Response với trạng thái ACTIVE và STK được sinh ra.
+2. `registerAccount_DuplicatePhone_ThrowsRuntimeException`: Ném ngoại lệ khi số điện thoại đã tồn tại trong DB.
+3. `registerAccount_DuplicateCitizenId_ThrowsRuntimeException`: Ném ngoại lệ khi số CCCD đã tồn tại trong DB.
+4. `registerAccount_InvalidPhone_ThrowsIllegalArgumentException`: Ném ngoại lệ khi số điện thoại sai định dạng.
+5. `registerAccount_InvalidCitizenId_ThrowsIllegalArgumentException`: Ném ngoại lệ khi số CCCD không đủ 12 số.
+
+Hãy viết mã nguồn Java hoàn chỉnh, sạch đẹp, có chú thích chi tiết bằng tiếng Việt."
